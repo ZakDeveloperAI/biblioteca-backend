@@ -1,0 +1,33 @@
+# Sezione GraphQL (extra): consultazione del catalogo. Endpoint: POST /graphql (serve il token JWT)
+
+type Query {
+    # Cerca nel catalogo. type: BOOK, MAGAZINE o DVD
+    items(title: String, type: String, onlyAvailable: Boolean, page: Int, size: Int): [Item!]!
+    item(id: ID!): Item
+    topBorrowed(limit: Int): [TopItem!]!
+}
+
+type Item {
+    id: ID!
+    type: String!
+    title: String!
+    description: String
+    publishYear: Int
+    totalCopies: Int!
+    availableCopies: Int!
+    categoryName: String
+    authors: [String!]!
+    averageRating: Float
+    isbn: String
+    pages: Int
+    publisher: String
+    issueNumber: Int
+    durationMinutes: Int
+    director: String
+}
+
+type TopItem {
+    itemId: ID!
+    title: String!
+    totalLoans: Int!
+}

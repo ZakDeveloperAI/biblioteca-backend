@@ -1,0 +1,16 @@
+# Avvia PostgreSQL:  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: biblioteca-db
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - biblioteca-data:/var/lib/postgresql/data
+
+volumes:
+  biblioteca-data:
